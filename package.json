@@ -1,0 +1,33 @@
+{
+  "name": "live-auction-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time auction platform (MERN + Socket.IO) with transactional bidding, proxy bids and anti-sniping.",
+  "license": "MIT",
+  "workspaces": [
+    "server",
+    "client",
+    "e2e"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently -k -n server,client -c green,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server && npm run test -w client",
+    "test:e2e": "npm run test -w e2e",
+    "test:visual": "npm run test:visual -w e2e",
+    "e2e:install": "npm run install:browsers -w e2e",
+    "lint": "npm run lint -w server && npm run lint -w client && npm run lint -w e2e",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client && npm run typecheck -w e2e",
+    "seed": "npm run seed -w server",
+    "seed:reset": "npm run seed:reset -w server",
+    "loadtest": "npm run loadtest -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

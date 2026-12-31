@@ -1,0 +1,11 @@
+process.env.NODE_ENV = 'test';
+process.env.JWT_ACCESS_SECRET = 'test-secret-that-is-long-enough-for-hs256-signing-000';
+process.env.BCRYPT_ROUNDS = '4';
+process.env.DISABLE_WORKER = 'true';
+process.env.RATE_LIMIT_BID_MAX = '100000';
+process.env.RATE_LIMIT_LOGIN_MAX = '100000';
+process.env.DEMO_MODE = 'false';
+process.env.MONGO_URI = '';
+process.env.RAZORPAY_KEY_ID = '';
+process.env.RAZORPAY_KEY_SECRET = '';
+process.env.CLOUDINARY_CLOUD_NAME = '';

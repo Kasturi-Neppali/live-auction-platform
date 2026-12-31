@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Components only ever use these semantic names, so the dark theme is
+ * a value swap, not a second set of classes. Contrast pairs were chosen for WCAG AA:
+ *   ink on canvas ≈ 16:1, ink-muted on canvas ≈ 6.9:1, ink-subtle on canvas ≈ 4.8:1,
+ *   brand-ink on brand ≈ 7.9:1, urgent on canvas ≈ 5.1:1 (light) / 9:1 (dark).
+ */
+:root {
+  --canvas: #faf8f3;
+  --surface: #ffffff;
+  --sunken: #f3efe6;
+  --line: #e7e1d4;
+  --line-strong: #d3cbbb;
+  --ink: #17150f;
+  --ink-muted: #565045;
+  --ink-subtle: #6f685b;
+  --brand: #0f5b46;
+  --brand-hover: #0b4a39;
+  --brand-ink: #ffffff;
+  --brand-soft: #e3efe8;
+  --brand-text: #0f5b46;
+  --urgent: #a14a06;
+  --urgent-fill: #f4a42a;
+  --urgent-soft: #fdf0dc;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --focus: #0f5b46;
+  --shadow-color: 32 24 12;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0d1110;
+  --surface: #141a18;
+  --sunken: #1a211e;
+  --line: #26302c;
+  --line-strong: #36423d;
+  --ink: #efebe3;
+  --ink-muted: #b3ada1;
+  --ink-subtle: #948e82;
+  --brand: #3fb68b;
+  --brand-hover: #5cc79f;
+  --brand-ink: #04130d;
+  --brand-soft: #12291f;
+  --brand-text: #6fd0aa;
+  --urgent: #f5b544;
+  --urgent-fill: #f5b544;
+  --urgent-soft: #2b2213;
+  --danger: #f97066;
+  --danger-soft: #2c1513;
+  --focus: #6fd0aa;
+  --shadow-color: 0 0 0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-text: var(--brand-text);
+  --color-urgent: var(--urgent);
+  --color-urgent-fill: var(--urgent-fill);
+  --color-urgent-soft: var(--urgent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, 'Times New Roman', serif;
+  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.05), 0 4px 16px -6px rgb(var(--shadow-color) / 0.08);
+  --shadow-lift: 0 2px 4px rgb(var(--shadow-color) / 0.06), 0 18px 40px -18px rgb(var(--shadow-color) / 0.25);
+  --radius-card: 14px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    min-height: 100dvh;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* Respect the OS setting everywhere, including CSS transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum', 'lnum';
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-subtle;
+  }
+}
+
+@keyframes urgent-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--urgent-fill) 0%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--urgent-fill) 22%, transparent); }
+}
+.urgent-breathe {
+  animation: urgent-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes live-dot {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: live-dot 1.8s ease-out infinite;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
