@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://lotwise-api.onrender.com/api/:path*" },
-    { "source": "/uploads/:path*", "destination": "https://lotwise-api.onrender.com/uploads/:path*" },
-    { "source": "/seed-images/:path*", "destination": "https://lotwise-api.onrender.com/seed-images/:path*" },
+    { "source": "/api/:path*", "destination": "https://live-auction-platform-u2kc.onrender.com/api/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://live-auction-platform-u2kc.onrender.com/uploads/:path*" },
+    { "source": "/seed-images/:path*", "destination": "https://live-auction-platform-u2kc.onrender.com/seed-images/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

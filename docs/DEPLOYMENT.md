@@ -65,7 +65,7 @@ After deploying, open `https://your-api.onrender.com/api/meta/health`. It should
 
 ## 3. Vercel (client)
 
-1. Edit [`client/vercel.json`](../client/vercel.json): replace the three `https://lotwise-api.onrender.com` destinations with your Render URL.
+1. Edit [`client/vercel.json`](../client/vercel.json): set the three `destination` URLs to your Render URL (currently `https://live-auction-platform-u2kc.onrender.com`).
 2. In Vercel choose **Add New → Project** and import the repo, then set:
    - **Root Directory:** `client`
    - Framework preset: **Vite** (build `npm run build`, output `dist`)
